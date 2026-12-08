@@ -27,6 +27,13 @@ Then:
 streamlit run app.py
 ```
 
+## Features
+- Upload multiple PDFs and search all or one of them
+- Follow-up questions using recent chat history
+- Streaming answers with file name and page sources
+- Friendly messages for connection, API key and rate limit errors
+- Download or clear chat
+
 ## Limitations
 - Scanned PDFs (images without text) are not supported.
 - One PDF at a time.
