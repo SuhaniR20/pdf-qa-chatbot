@@ -36,7 +36,7 @@ streamlit run app.py
 
 ## Limitations
 - Scanned PDFs (images without text) are not supported.
-- One PDF at a time.
+- multiple pdf at a time.
 
 ## Ideas for improvement
 - Support multiple PDFs
