@@ -2,7 +2,7 @@
 
 Upload any text-based PDF and ask questions about it. Answers are generated only from the document, with the source pages shown.
 
-**Live demo:** <add your Streamlit link here>
+**Live demo:** <https://pdf-app-chatbot.streamlit.app/>
 
 ## How it works
 1. **Extract** text from the PDF page by page (pypdf).
