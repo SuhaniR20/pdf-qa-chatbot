@@ -1,44 +1,49 @@
 # PDF Q&A Chatbot (RAG)
 
-Upload any text-based PDF and ask questions about it. Answers are generated only from the document, with the source pages shown.
+Upload text-based PDFs and ask questions about them. The LLM is instructed to answer only from your documents, and the source pages are shown.
 
 **Live demo:** <https://pdf-app-chatbot.streamlit.app/>
 
 ## How it works
-1. **Extract** text from the PDF page by page (pypdf).
-2. **Chunk** the text into overlapping pieces of about 800 characters.
-3. **Embed** each chunk into a vector (fastembed, BAAI/bge-small-en-v1.5).
-4. **Retrieve** the 4 chunks most similar to the question (cosine similarity with NumPy).
-5. **Generate** the answer with an LLM (Groq API), using only the retrieved chunks as context.
-
-## Tech stack
-Python, Streamlit, pypdf, fastembed, NumPy, Groq API
-
-## Run locally
-```
-pip install -r requirements.txt
-```
-Create `.streamlit/secrets.toml`:
-```
-GROQ_API_KEY = "your_key_here"
-```
-Then:
-```
-streamlit run app.py
-```
+1. **Extract** text from each PDF page by page (pypdf).
+2. **Chunk** the text into overlapping pieces of up to 800 characters, ending at a space where possible.
+3. **Embed** each chunk into a vector (FastEmbed, BAAI/bge-small-en-v1.5).
+4. **Rewrite** follow-up questions into complete questions using the recent chat.
+5. **Retrieve** the most similar chunks (4 by default, adjustable from 2 to 8) using cosine similarity with NumPy.
+6. **Generate** the answer with an LLM (Groq API), using the retrieved chunks as context.
 
 ## Features
 - Upload multiple PDFs and search all or one of them
-- Follow-up questions using recent chat history
-- Streaming answers with file name and page sources
+- Follow-up questions are rewritten before searching
+- Streaming answers with file names and page numbers
 - Friendly messages for connection, API key and rate limit errors
-- Download or clear chat
+- Download or clear the chat
+
+## Tech stack
+Python, Streamlit, pypdf, FastEmbed, NumPy, Groq API
+
+## Project structure
+- `app.py`: user interface and LLM calls
+- `rag.py`: PDF reading, chunking and search
+
+## Run locally
+```bash
+pip install -r requirements.txt
+```
+Create `.streamlit/secrets.toml`:
+```toml
+GROQ_API_KEY = "your_key_here"
+```
+Then run:
+```bash
+python -m streamlit run app.py
+```
 
 ## Limitations
 - Scanned PDFs (images without text) are not supported.
-- multiple pdf at a time.
+- The search index is rebuilt for each new session.
 
 ## Ideas for improvement
-- Support multiple PDFs
 - Use a vector database such as FAISS or Chroma
-- Re-ranking of retrieved chunks
+- Re-rank the retrieved chunks
+- Add OCR for scanned PDFs
